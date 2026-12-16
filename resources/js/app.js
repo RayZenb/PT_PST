@@ -11,3 +11,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+import { initSiteAnimations } from './animations';
+
+document.addEventListener('DOMContentLoaded', () => {
+    initSiteAnimations();
+});
