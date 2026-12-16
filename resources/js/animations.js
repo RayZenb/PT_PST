@@ -47,11 +47,13 @@ export function initSiteAnimations() {
         });
     }
 
-// 2B. NAVBAR SLIDING BLUE PILL (HOVER + ANTAR HALAMAN)
+// 2B. NAVBAR SLIDING BLUE PILL (LANGSUNG AKTIF + GESER SAAT HOVER)
     const desktopNav = document.querySelector('header nav[aria-label="Navigasi Utama"]');
     if (desktopNav) {
         const navLinks = Array.from(desktopNav.querySelectorAll('a'));
-        const activeLink = navLinks.find((a) => a.classList.contains('bg-white'));
+        const activeLink = navLinks.find(
+            (a) => a.hasAttribute('data-nav-active') || a.classList.contains('bg-blue-600')
+        );
 
         if (navLinks.length > 0 && activeLink) {
             desktopNav.classList.add('relative');
@@ -67,7 +69,7 @@ export function initSiteAnimations() {
                     const isTarget = link === targetLink;
                     link.classList.toggle('text-white', isTarget);
                     link.classList.toggle('text-slate-600', !isTarget);
-                    link.classList.remove('bg-white', 'text-slate-900', 'hover:text-slate-900', 'shadow-xs');
+                    link.classList.remove('bg-blue-600', 'bg-white', 'text-slate-900', 'hover:text-slate-900', 'shadow-xs');
                 });
             };
 
@@ -75,48 +77,31 @@ export function initSiteAnimations() {
                 link.classList.add('relative', 'z-10', 'transition-colors', 'duration-200');
             });
 
-            let currentRect = { left: activeLink.offsetLeft, width: activeLink.offsetWidth };
-
             const movePill = (link, instant = false) => {
-                currentRect = { left: link.offsetLeft, width: link.offsetWidth };
+                const left = link.offsetLeft;
+                const width = link.offsetWidth;
                 setActiveText(link);
+
                 if (instant) {
-                    pill.style.width = `${currentRect.width}px`;
-                    pill.style.transform = `translateX(${currentRect.left}px)`;
+                    pill.style.width = `${width}px`;
+                    pill.style.transform = `translateX(${left}px)`;
                 } else {
                     animate(
                         pill,
-                        { x: currentRect.left, width: currentRect.width },
+                        { x: left, width },
                         { type: 'spring', stiffness: 420, damping: 32 }
                     );
                 }
             };
 
-            const saved = sessionStorage.getItem('pst_nav_rect');
-            if (saved) {
-                try {
-                    const prev = JSON.parse(saved);
-                    pill.style.width = `${prev.width}px`;
-                    pill.style.transform = `translateX(${prev.left}px)`;
-                    requestAnimationFrame(() => movePill(activeLink, false));
-                } catch {
-                    movePill(activeLink, true);
-                }
-            } else {
-                movePill(activeLink, true);
-            }
+            // Langsung aktif di halaman tujuan tanpa jeda/kedip
+            movePill(activeLink, true);
 
+            // Geser mulus mengikuti kursor saat hover, lalu kembali ke menu aktif
             navLinks.forEach((link) => {
                 link.addEventListener('mouseenter', () => movePill(link, false));
             });
             desktopNav.addEventListener('mouseleave', () => movePill(activeLink, false));
-
-            window.addEventListener('beforeunload', () => {
-                if (currentRect.width > 0) {
-                    sessionStorage.setItem('pst_nav_rect', JSON.stringify(currentRect));
-                }
-            });
-
             window.addEventListener('resize', () => movePill(activeLink, true));
         }
     }

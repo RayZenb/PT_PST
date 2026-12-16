@@ -47,7 +47,8 @@
             <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 rounded-full bg-slate-50 border border-slate-200/80 p-1">
                 @foreach ($navItems as $item)
                     <a href="{{ route($item['route']) }}"
-                        class="px-4 py-1.5 rounded-full text-sm transition {{ $item['active'] ? 'bg-white text-slate-900 font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 font-medium' }}">
+                        {{ $item['active'] ? 'data-nav-active' : '' }}
+                        class="px-4 py-1.5 rounded-full text-sm transition {{ $item['active'] ? 'bg-blue-600 text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 font-medium' }}">
                         {{ $item['label'] }}
                     </a>
                 @endforeach
