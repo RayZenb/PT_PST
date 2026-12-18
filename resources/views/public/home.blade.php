@@ -79,7 +79,7 @@
     @endphp
 
     {{-- Hero Section --}}
-    <section class="relative overflow-hidden bg-gradient-to-b from-slate-50/70 via-white to-white py-14 lg:py-20">
+    <section class="relative overflow-hidden bg-gradient-to-b from-slate-50/70 via-white to-white pt-8 pb-14 lg:pt-6 lg:pb-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 {{-- Left Copy --}}

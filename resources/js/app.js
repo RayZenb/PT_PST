@@ -13,7 +13,12 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 import { initSiteAnimations } from './animations';
+import { initAdminAnimations } from './admin-animations';
 
 document.addEventListener('DOMContentLoaded', () => {
     initSiteAnimations();
+
+    if (document.body.hasAttribute('data-admin-layout')) {
+        initAdminAnimations();
+    }
 });
