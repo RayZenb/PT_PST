@@ -20,26 +20,29 @@ export function initSiteAnimations() {
     gsap.ticker.lagSmoothing(0);
 
     // 2. PROGRESS BAR & SHADOW HEADER SAAT SCROLL
+    const isAdminPage = Boolean(document.querySelector('aside'));
     const header = document.querySelector('header');
     if (header) {
-        let bar = document.getElementById('scroll-progress');
-        if (!bar) {
-            bar = document.createElement('div');
-            bar.id = 'scroll-progress';
-            bar.className = 'h-0.5 w-full bg-gradient-to-r from-blue-600 via-sky-500 to-blue-700';
-            header.prepend(bar);
-        }
+        if (!isAdminPage) {
+            let bar = document.getElementById('scroll-progress');
+            if (!bar) {
+                bar = document.createElement('div');
+                bar.id = 'scroll-progress';
+                bar.className = 'h-0.5 w-full bg-gradient-to-r from-blue-600 via-sky-500 to-blue-700';
+                header.prepend(bar);
+            }
 
-        gsap.to(bar, {
-            scaleX: 1,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: document.documentElement,
-                start: 'top top',
-                end: 'bottom bottom',
-                scrub: 0.25,
-            },
-        });
+            gsap.to(bar, {
+                scaleX: 1,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: document.documentElement,
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: 0.25,
+                },
+            });
+        }
 
         ScrollTrigger.create({
             start: 'top -24',
