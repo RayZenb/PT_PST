@@ -40,12 +40,26 @@ class SiteSetting extends Model
      */
     public static function current(): self
     {
-        $record = Cache::remember(self::CACHE_KEY, now()->addMinutes(30), function (): ?self {
-            return static::query()->first();
+        $attributes = Cache::remember(self::CACHE_KEY, now()->addMinutes(30), function (): ?array {
+            $record = static::query()->first();
+
+            return $record?->only([
+                'id',
+                'logo',
+                'company_name',
+                'address',
+                'email',
+                'phone',
+                'whatsapp',
+                'instagram',
+                'linkedin',
+                'facebook',
+                'youtube',
+            ]);
         });
 
-        if ($record instanceof self) {
-            return $record;
+        if (is_array($attributes)) {
+            return (new self())->forceFill($attributes);
         }
 
         return new self([
