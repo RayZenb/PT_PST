@@ -20,7 +20,7 @@
     <div class="rounded-2xl bg-white border border-slate-200/80 p-5 sm:p-6 shadow-2xs mb-5 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <h2 class="text-base font-bold text-[#0B162C]">Daftar Artikel &amp; Berita</h2>
+                <h2 class="text-base font-bold text-[#06466C]">Daftar Artikel &amp; Berita</h2>
                 <p class="mt-0.5 text-xs text-slate-500">Kelola publikasi berita, kategori teknologi, dan draf artikel sebelum tayang ke website.</p>
             </div>
 
@@ -122,7 +122,7 @@
                                     </div>
                                 </td>
                                 <td class="px-5 py-4 max-w-xs">
-                                    <p class="font-semibold text-[#0B162C] leading-snug line-clamp-2">{{ $item->title }}</p>
+                                    <p class="font-semibold text-[#06466C] leading-snug line-clamp-2">{{ $item->title }}</p>
                                     <p class="mt-0.5 text-xs text-slate-400 truncate">/berita/{{ $item->slug }}</p>
                                 </td>
                                 <td class="px-5 py-4 text-slate-700 whitespace-nowrap">

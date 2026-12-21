@@ -17,7 +17,7 @@
                 </span>
             </div>
             <div class="mt-4 flex items-baseline gap-3">
-                <span data-kpi-counter="{{ $stats['news_total'] }}" class="text-3xl font-bold text-[#0B162C]">{{ $stats['news_total'] }}</span>
+                <span data-kpi-counter="{{ $stats['news_total'] }}" class="text-3xl font-bold text-[#06466C]">{{ $stats['news_total'] }}</span>
                 <span class="text-xs text-slate-500 leading-snug">
                     {{ $stats['news_published'] }} Published / {{ $stats['news_draft'] }} Draft
                 </span>
@@ -35,7 +35,7 @@
                 </span>
             </div>
             <div class="mt-4 flex items-baseline gap-3">
-                <span data-kpi-counter="{{ $stats['categories_total'] }}" class="text-3xl font-bold text-[#0B162C]">{{ $stats['categories_total'] }}</span>
+                <span data-kpi-counter="{{ $stats['categories_total'] }}" class="text-3xl font-bold text-[#06466C]">{{ $stats['categories_total'] }}</span>
                 <span class="text-xs text-slate-500 leading-snug">
                     Kategori artikel aktif
                 </span>
@@ -55,7 +55,7 @@
                 </span>
             </div>
             <div class="mt-4 flex items-baseline gap-3">
-                <span data-kpi-counter="{{ $stats['galleries_total'] }}" class="text-3xl font-bold text-[#0B162C]">{{ $stats['galleries_total'] }}</span>
+                <span data-kpi-counter="{{ $stats['galleries_total'] }}" class="text-3xl font-bold text-[#06466C]">{{ $stats['galleries_total'] }}</span>
                 <span class="text-xs text-slate-500 leading-snug">
                     {{ $stats['galleries_photo'] }} Foto &amp; {{ $stats['galleries_video'] }} Video
                 </span>
@@ -74,7 +74,7 @@
                 </span>
             </div>
             <div class="mt-4 flex items-baseline gap-3">
-                <span data-kpi-counter="{{ $stats['messages_unread'] }}" class="text-3xl font-bold text-[#0B162C]">{{ $stats['messages_unread'] }}</span>
+                <span data-kpi-counter="{{ $stats['messages_unread'] }}" class="text-3xl font-bold text-[#06466C]">{{ $stats['messages_unread'] }}</span>
                 <span class="text-xs text-slate-500 leading-snug">
                     Dari total {{ $stats['messages_total'] }} pesan masuk
                 </span>
@@ -85,10 +85,10 @@
     {{-- Middle Card: Ringkasan Aktivitas & Konten --}}
     @php
         $chartItems = [
-            ['label' => 'Published', 'value' => $stats['news_published'], 'secondary' => $stats['news_draft'], 'color' => 'bg-blue-600', 'secColor' => 'bg-[#0B162C]'],
-            ['label' => 'Kategori', 'value' => $stats['categories_total'], 'secondary' => 0, 'color' => 'bg-blue-600', 'secColor' => 'bg-[#0B162C]'],
-            ['label' => 'Foto', 'value' => $stats['galleries_photo'], 'secondary' => $stats['galleries_video'], 'color' => 'bg-blue-600', 'secColor' => 'bg-[#0B162C]'],
-            ['label' => 'Pesan', 'value' => $stats['messages_total'], 'secondary' => $stats['messages_unread'], 'color' => 'bg-blue-600', 'secColor' => 'bg-[#0B162C]'],
+            ['label' => 'Published', 'value' => $stats['news_published'], 'secondary' => $stats['news_draft'], 'color' => 'bg-blue-600', 'secColor' => 'bg-amber-400'],
+            ['label' => 'Kategori', 'value' => $stats['categories_total'], 'secondary' => 0, 'color' => 'bg-blue-600', 'secColor' => 'bg-amber-400'],
+            ['label' => 'Foto', 'value' => $stats['galleries_photo'], 'secondary' => $stats['galleries_video'], 'color' => 'bg-blue-600', 'secColor' => 'bg-amber-400'],
+            ['label' => 'Pesan', 'value' => $stats['messages_total'], 'secondary' => $stats['messages_unread'], 'color' => 'bg-blue-600', 'secColor' => 'bg-amber-400'],
         ];
         $maxChartVal = max(1, collect($chartItems)->flatMap(fn ($i) => [$i['value'], $i['secondary']])->max());
     @endphp
@@ -96,7 +96,7 @@
         <section class="xl:col-span-7 rounded-2xl bg-white border border-slate-200/80 p-6 shadow-2xs flex flex-col justify-between">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-base font-bold text-[#0B162C]">Ringkasan Konten &amp; Aktivitas</h2>
+                    <h2 class="text-base font-bold text-[#06466C]">Ringkasan Konten &amp; Aktivitas</h2>
                     <p class="mt-0.5 text-xs text-slate-500">Perbandingan jumlah konten publikasi, galeri, dan pesan masuk saat ini.</p>
                 </div>
                 <div class="flex items-center gap-4 text-xs text-slate-600 shrink-0">
@@ -105,7 +105,7 @@
                         Utama
                     </span>
                     <span class="inline-flex items-center gap-1.5">
-                        <span class="h-2.5 w-2.5 rounded-sm bg-[#0B162C]"></span>
+                        <span class="h-2.5 w-2.5 rounded-sm bg-amber-400"></span>
                         Sekunder
                     </span>
                 </div>
@@ -144,7 +144,7 @@
         <section class="xl:col-span-5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs overflow-hidden flex flex-col">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-base font-bold text-[#0B162C]">Berita Terbaru</h2>
+                    <h2 class="text-base font-bold text-[#06466C]">Berita Terbaru</h2>
                     <p class="text-xs text-slate-500">Artikel terakhir yang ditambahkan</p>
                 </div>
                 <a href="{{ route('admin.news.create') }}"
@@ -183,7 +183,7 @@
     <section class="mt-6 rounded-2xl bg-white border border-slate-200/80 shadow-2xs overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h2 class="text-base font-bold text-[#0B162C]">Pesan Terbaru</h2>
+                <h2 class="text-base font-bold text-[#06466C]">Pesan Terbaru</h2>
                 <p class="text-xs text-slate-500">Permintaan konsultasi dan pesan pengunjung dari formulir kontak website.</p>
             </div>
             <a href="{{ route('admin.messages.index', ['status' => 'unread']) }}"
@@ -210,7 +210,7 @@
                         @foreach ($recentMessages as $msg)
                             <tr class="hover:bg-slate-50/60 transition">
                                 <td class="px-6 py-3.5">
-                                    <div class="font-semibold text-[#0B162C]">{{ $msg->name }}</div>
+                                    <div class="font-semibold text-[#06466C]">{{ $msg->name }}</div>
                                     <div class="text-xs text-slate-500">{{ $msg->email }}</div>
                                 </td>
                                 <td class="px-6 py-3.5 text-slate-700 max-w-md">

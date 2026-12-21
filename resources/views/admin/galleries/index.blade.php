@@ -26,15 +26,15 @@
             {{-- Filter Tabs --}}
             <div class="inline-flex items-center gap-1 rounded-xl border border-slate-200/80 bg-slate-50/70 p-1">
                 <a href="{{ route('admin.galleries.index', array_filter(['q' => $search !== '' ? $search : null])) }}"
-                    class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {{ $type === 'all' ? 'bg-white text-[#0B162C] shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}">
+                    class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {{ $type === 'all' ? 'bg-white text-[#06466C] shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}">
                     Semua
                 </a>
                 <a href="{{ route('admin.galleries.index', array_filter(['type' => 'photo', 'q' => $search !== '' ? $search : null])) }}"
-                    class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {{ $type === 'photo' ? 'bg-white text-[#0B162C] shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}">
+                    class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {{ $type === 'photo' ? 'bg-white text-[#06466C] shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}">
                     Foto
                 </a>
                 <a href="{{ route('admin.galleries.index', array_filter(['type' => 'video', 'q' => $search !== '' ? $search : null])) }}"
-                    class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {{ $type === 'video' ? 'bg-white text-[#0B162C] shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}">
+                    class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {{ $type === 'video' ? 'bg-white text-[#06466C] shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}">
                     Video
                 </a>
             </div>
@@ -80,7 +80,7 @@
                         @endif
 
                         {{-- Top-Left Type Pill --}}
-                        <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-lg bg-[#0B162C]/85 backdrop-blur-xs px-2.5 py-1 text-[11px] font-semibold text-white">
+                        <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-lg bg-[#06466C]/85 backdrop-blur-xs px-2.5 py-1 text-[11px] font-semibold text-white">
                             @if ($item->isVideo())
                                 <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <polygon points="23 7 16 12 23 17 23 7"/>
@@ -102,7 +102,7 @@
                         <span class="text-[11px] font-semibold text-blue-600">
                             {{ $item->isVideo() ? 'Video Proyek' : 'Foto Dokumentasi' }}
                         </span>
-                        <h3 class="mt-1 text-sm font-bold text-[#0B162C] leading-snug line-clamp-2">{{ $item->title }}</h3>
+                        <h3 class="mt-1 text-sm font-bold text-[#06466C] leading-snug line-clamp-2">{{ $item->title }}</h3>
 
                         @if ($item->caption)
                             <p class="mt-1.5 text-xs text-slate-500 line-clamp-2 flex-1">{{ $item->caption }}</p>

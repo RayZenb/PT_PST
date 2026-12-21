@@ -78,7 +78,7 @@
                         Belum ada artikel yang sesuai dengan filter atau kata kunci pencarian Anda.
                     </p>
                     <a href="{{ route('news.index') }}"
-                        class="mt-5 inline-flex items-center justify-center rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition">
+                        class="mt-5 inline-flex items-center justify-center rounded-xl bg-amber-400 hover:bg-amber-300 px-4 py-2 text-sm font-semibold text-[#06466C] transition">
                         Lihat Semua Artikel
                     </a>
                 </div>

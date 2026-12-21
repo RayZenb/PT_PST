@@ -29,15 +29,15 @@
 
         <div class="inline-flex items-center gap-1 rounded-xl border border-slate-200/80 bg-slate-50/70 p-1 self-start lg:self-auto">
             <a href="{{ route('admin.messages.index', array_filter(['q' => $search !== '' ? $search : null])) }}"
-                class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {{ $status === 'all' ? 'bg-white text-[#0B162C] shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}">
+                class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {{ $status === 'all' ? 'bg-white text-[#06466C] shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}">
                 Semua
             </a>
             <a href="{{ route('admin.messages.index', array_filter(['status' => 'unread', 'q' => $search !== '' ? $search : null])) }}"
-                class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {{ $status === 'unread' ? 'bg-white text-[#0B162C] shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}">
+                class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {{ $status === 'unread' ? 'bg-white text-[#06466C] shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}">
                 Belum Dibaca
             </a>
             <a href="{{ route('admin.messages.index', array_filter(['status' => 'read', 'q' => $search !== '' ? $search : null])) }}"
-                class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {{ $status === 'read' ? 'bg-white text-[#0B162C] shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}">
+                class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition {{ $status === 'read' ? 'bg-white text-[#06466C] shadow-2xs' : 'text-slate-600 hover:text-slate-900' }}">
                 Sudah Dibaca
             </a>
         </div>
@@ -76,7 +76,7 @@
                                 <tr class="transition {{ $isSelected ? 'bg-blue-50/70' : 'hover:bg-slate-50/70' }}">
                                     <td class="px-4 py-3.5 align-top">
                                         <a href="{{ $selectUrl }}" class="block">
-                                            <p class="font-semibold text-[#0B162C]">{{ $message->name }}</p>
+                                            <p class="font-semibold text-[#06466C]">{{ $message->name }}</p>
                                             <p class="text-xs text-slate-500">{{ $message->company ?: $message->email }}</p>
                                         </a>
                                     </td>
@@ -129,7 +129,7 @@
                                     {{ $activeMessage->created_at->locale('id')->translatedFormat('d M Y, H:i') }} WIB
                                 </span>
                             </div>
-                            <h2 class="mt-2 text-lg font-bold text-[#0B162C] leading-snug">{{ $activeMessage->subject }}</h2>
+                            <h2 class="mt-2 text-lg font-bold text-[#06466C] leading-snug">{{ $activeMessage->subject }}</h2>
                         </div>
 
                         <button type="button"
@@ -149,7 +149,7 @@
                     <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
                         <div>
                             <p class="text-slate-400 font-medium">Pengirim</p>
-                            <p class="mt-0.5 font-semibold text-[#0B162C]">{{ $activeMessage->name }}</p>
+                            <p class="mt-0.5 font-semibold text-[#06466C]">{{ $activeMessage->name }}</p>
                         </div>
                         <div>
                             <p class="text-slate-400 font-medium">Instansi</p>

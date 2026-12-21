@@ -12,7 +12,7 @@
             {{-- Left Card: Identitas & Kontak Website --}}
             <section class="rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-7 shadow-2xs space-y-5">
                 <div>
-                    <h2 class="text-base font-bold text-[#0B162C]">Identitas &amp; Kontak Website</h2>
+                    <h2 class="text-base font-bold text-[#06466C]">Identitas &amp; Kontak Website</h2>
                     <p class="mt-0.5 text-xs text-slate-500">Informasi ini tampil pada navbar, footer, dan halaman Kontak publik.</p>
                 </div>
 
@@ -33,7 +33,7 @@
 
                     <div class="flex-1 min-w-0 space-y-2">
                         <div>
-                            <p class="text-xs font-semibold text-[#0B162C]">Pratinjau Logo Perusahaan</p>
+                            <p class="text-xs font-semibold text-[#06466C]">Pratinjau Logo Perusahaan</p>
                             <p class="text-[11px] text-slate-500">Format JPG, JPEG, PNG, atau WEBP, maksimal 2 MB.</p>
                         </div>
 
@@ -118,7 +118,7 @@
             {{-- Right Card: Tautan Media Sosial & Simpan --}}
             <section class="rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-7 shadow-2xs space-y-5">
                 <div>
-                    <h2 class="text-base font-bold text-[#0B162C]">Tautan Media Sosial</h2>
+                    <h2 class="text-base font-bold text-[#06466C]">Tautan Media Sosial</h2>
                     <p class="mt-0.5 text-xs text-slate-500">Tautan media sosial resmi yang tampil di footer website publik.</p>
                 </div>
 

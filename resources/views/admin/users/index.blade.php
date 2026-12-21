@@ -84,7 +84,7 @@
                                             {{ $userInitials }}
                                         </span>
                                         <div class="min-w-0">
-                                            <p class="font-semibold text-[#0B162C]">
+                                            <p class="font-semibold text-[#06466C]">
                                                 {{ $item->name }}
                                                 @if ($item->id === auth()->id())
                                                     <span class="ml-1.5 inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">Anda</span>
@@ -144,7 +144,7 @@
     <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
         <div class="rounded-2xl bg-white border border-slate-200/80 p-5 sm:p-6 shadow-2xs hover:shadow-sm transition-shadow duration-200">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="text-sm sm:text-base font-bold text-[#0B162C]">Hak Akses Admin</h2>
+                <h2 class="text-sm sm:text-base font-bold text-[#06466C]">Hak Akses Admin</h2>
                 <span class="inline-flex items-center rounded-full bg-blue-50 text-blue-700 px-2.5 py-0.5 text-xs font-semibold">
                     Akses Penuh
                 </span>
@@ -156,7 +156,7 @@
 
         <div class="rounded-2xl bg-white border border-slate-200/80 p-5 sm:p-6 shadow-2xs hover:shadow-sm transition-shadow duration-200">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="text-sm sm:text-base font-bold text-[#0B162C]">Hak Akses Editor</h2>
+                <h2 class="text-sm sm:text-base font-bold text-[#06466C]">Hak Akses Editor</h2>
                 <span class="inline-flex items-center rounded-full bg-slate-100 text-slate-700 px-2.5 py-0.5 text-xs font-semibold">
                     Konten &amp; Pesan
                 </span>

@@ -12,7 +12,7 @@
             {{-- Left Card: Tentang Perusahaan --}}
             <section class="rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-7 shadow-2xs space-y-5">
                 <div>
-                    <h2 class="text-base font-bold text-[#0B162C]">Ringkasan &amp; Latar Belakang Perusahaan</h2>
+                    <h2 class="text-base font-bold text-[#06466C]">Ringkasan &amp; Latar Belakang Perusahaan</h2>
                     <p class="mt-0.5 text-xs text-slate-500">Data profil utama yang ditampilkan pada halaman Profil publik.</p>
                 </div>
 
@@ -32,7 +32,7 @@
             {{-- Right Card: Visi, Misi & Tujuan --}}
             <section class="rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-7 shadow-2xs space-y-5">
                 <div>
-                    <h2 class="text-base font-bold text-[#0B162C]">Visi, Misi &amp; Tujuan</h2>
+                    <h2 class="text-base font-bold text-[#06466C]">Visi, Misi &amp; Tujuan</h2>
                     <p class="mt-0.5 text-xs text-slate-500">Pilar arah perusahaan yang tampil pada halaman Profil.</p>
                 </div>
 

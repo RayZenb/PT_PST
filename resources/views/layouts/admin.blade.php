@@ -23,7 +23,7 @@
 
         {{-- Left Dark Navy Sidebar --}}
         <aside id="admin-sidebar" data-lenis-prevent
-            class="fixed inset-y-0 left-0 lg:fixed lg:inset-y-0 lg:left-0 z-50 w-64 bg-[#0B162C] text-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shrink-0">
+            class="fixed inset-y-0 left-0 lg:fixed lg:inset-y-0 lg:left-0 z-50 w-64 bg-[#06466C] text-white flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shrink-0">
             {{-- Brand Header --}}
             <div class="h-16 px-5 flex items-center justify-between border-b border-white/10 shrink-0">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 min-w-0">
@@ -31,7 +31,7 @@
                         <img src="{{ $siteSetting->logoUrl() }}" alt="{{ $siteSetting->company_name }}"
                             class="h-9 w-9 rounded-xl object-contain bg-white p-1 shrink-0">
                     @else
-                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs shrink-0">
+                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400 text-[#06466C] shadow-xs shrink-0">
                             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                 <path d="M7 19V5h6.2a4.3 4.3 0 0 1 0 8.6H7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
                                 <circle cx="15.5" cy="17.5" r="1.5" fill="currentColor"/>
@@ -40,7 +40,7 @@
                     @endif
                     <div class="min-w-0">
                         <div class="text-sm font-bold text-white leading-tight truncate">PST Admin</div>
-                        <div class="text-[11px] text-slate-400 leading-tight truncate">CMS Pratama</div>
+                        <div class="text-[11px] text-blue-100 leading-tight truncate">CMS Pratama</div>
                     </div>
                 </a>
 
@@ -65,7 +65,7 @@
                 @endphp
 
                 <a href="{{ route('admin.dashboard') }}"
-                    class="flex items-center gap-3 rounded-l-full px-4 py-2.5 text-sm transition {{ $dashboardActive ? 'bg-[#F8FAFC] text-[#0B162C] font-semibold' : 'text-slate-300 hover:bg-white/5 hover:text-white font-medium' }}">
+                    class="flex items-center gap-3 rounded-l-full px-4 py-2.5 text-sm transition {{ $dashboardActive ? 'bg-[#F8FAFC] text-[#06466C] font-semibold' : 'text-slate-300 hover:bg-white/5 hover:text-white font-medium' }}">
                     <svg class="w-4 h-4 shrink-0 {{ $dashboardActive ? 'text-blue-600' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                         <rect x="3" y="3" width="7" height="7" rx="1.5"/>
                         <rect x="14" y="3" width="7" height="7" rx="1.5"/>
@@ -76,7 +76,7 @@
                 </a>
 
                 <a href="{{ route('admin.news.index') }}"
-                    class="flex items-center gap-3 rounded-l-full px-4 py-2.5 text-sm transition {{ $newsActive ? 'bg-[#F8FAFC] text-[#0B162C] font-semibold' : 'text-slate-300 hover:bg-white/5 hover:text-white font-medium' }}">
+                    class="flex items-center gap-3 rounded-l-full px-4 py-2.5 text-sm transition {{ $newsActive ? 'bg-[#F8FAFC] text-[#06466C] font-semibold' : 'text-slate-300 hover:bg-white/5 hover:text-white font-medium' }}">
                     <svg class="w-4 h-4 shrink-0 {{ $newsActive ? 'text-blue-600' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V7m2 13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
                     </svg>
@@ -84,7 +84,7 @@
                 </a>
 
                 <a href="{{ route('admin.profile.edit') }}"
-                    class="flex items-center gap-3 rounded-l-full px-4 py-2.5 text-sm transition {{ $profileActive ? 'bg-[#F8FAFC] text-[#0B162C] font-semibold' : 'text-slate-300 hover:bg-white/5 hover:text-white font-medium' }}">
+                    class="flex items-center gap-3 rounded-l-full px-4 py-2.5 text-sm transition {{ $profileActive ? 'bg-[#F8FAFC] text-[#06466C] font-semibold' : 'text-slate-300 hover:bg-white/5 hover:text-white font-medium' }}">
                     <svg class="w-4 h-4 shrink-0 {{ $profileActive ? 'text-blue-600' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 9v.01M9 12v.01M9 15v.01"/>
@@ -93,7 +93,7 @@
                 </a>
 
                 <a href="{{ route('admin.galleries.index') }}"
-                    class="flex items-center gap-3 rounded-l-full px-4 py-2.5 text-sm transition {{ $galleryActive ? 'bg-[#F8FAFC] text-[#0B162C] font-semibold' : 'text-slate-300 hover:bg-white/5 hover:text-white font-medium' }}">
+                    class="flex items-center gap-3 rounded-l-full px-4 py-2.5 text-sm transition {{ $galleryActive ? 'bg-[#F8FAFC] text-[#06466C] font-semibold' : 'text-slate-300 hover:bg-white/5 hover:text-white font-medium' }}">
                     <svg class="w-4 h-4 shrink-0 {{ $galleryActive ? 'text-blue-600' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                         <rect x="3" y="3" width="18" height="18" rx="2"/>
                         <circle cx="8.5" cy="8.5" r="1.5"/>
@@ -103,7 +103,7 @@
                 </a>
 
                 <a href="{{ route('admin.messages.index') }}"
-                    class="flex items-center justify-between gap-2 rounded-l-full pl-4 pr-4 py-2.5 text-sm transition {{ $messagesActive ? 'bg-[#F8FAFC] text-[#0B162C] font-semibold' : 'text-slate-300 hover:bg-white/5 hover:text-white font-medium' }}">
+                    class="flex items-center justify-between gap-2 rounded-l-full pl-4 pr-4 py-2.5 text-sm transition {{ $messagesActive ? 'bg-[#F8FAFC] text-[#06466C] font-semibold' : 'text-slate-300 hover:bg-white/5 hover:text-white font-medium' }}">
                     <span class="flex items-center gap-3 min-w-0">
                         <svg class="w-4 h-4 shrink-0 {{ $messagesActive ? 'text-blue-600' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                             <rect x="2" y="4" width="20" height="16" rx="2"/>
@@ -120,7 +120,7 @@
 
                 @if ($isAdmin)
                     <a href="{{ route('admin.users.index') }}"
-                        class="flex items-center gap-3 rounded-l-full px-4 py-2.5 text-sm transition {{ $usersActive ? 'bg-[#F8FAFC] text-[#0B162C] font-semibold' : 'text-slate-300 hover:bg-white/5 hover:text-white font-medium' }}">
+                        class="flex items-center gap-3 rounded-l-full px-4 py-2.5 text-sm transition {{ $usersActive ? 'bg-[#F8FAFC] text-[#06466C] font-semibold' : 'text-slate-300 hover:bg-white/5 hover:text-white font-medium' }}">
                         <svg class="w-4 h-4 shrink-0 {{ $usersActive ? 'text-blue-600' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
                             <circle cx="9" cy="7" r="4"/>
@@ -130,7 +130,7 @@
                     </a>
 
                     <a href="{{ route('admin.settings.edit') }}"
-                        class="flex items-center gap-3 rounded-l-full px-4 py-2.5 text-sm transition {{ $settingsActive ? 'bg-[#F8FAFC] text-[#0B162C] font-semibold' : 'text-slate-300 hover:bg-white/5 hover:text-white font-medium' }}">
+                        class="flex items-center gap-3 rounded-l-full px-4 py-2.5 text-sm transition {{ $settingsActive ? 'bg-[#F8FAFC] text-[#06466C] font-semibold' : 'text-slate-300 hover:bg-white/5 hover:text-white font-medium' }}">
                         <svg class="w-4 h-4 shrink-0 {{ $settingsActive ? 'text-blue-600' : 'text-slate-400' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                             <circle cx="12" cy="12" r="3"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -176,7 +176,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
                     </button>
-                    <h1 class="text-base sm:text-lg font-bold text-[#0B162C] truncate">@yield('page_title', 'Dashboard')</h1>
+                    <h1 class="text-base sm:text-lg font-bold text-[#06466C] truncate">@yield('page_title', 'Dashboard')</h1>
                 </div>
 
                 <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">

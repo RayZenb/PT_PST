@@ -37,13 +37,13 @@
                     <span class="text-slate-300">&bull;</span>
                     <span class="text-slate-500">{{ $message->created_at->locale('id')->translatedFormat('d F Y, H:i') }} WIB</span>
                 </div>
-                <h2 class="mt-2 text-xl font-bold text-[#0B162C]">{{ $message->subject }}</h2>
+                <h2 class="mt-2 text-xl font-bold text-[#06466C]">{{ $message->subject }}</h2>
             </div>
 
             <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div>
                     <p class="text-xs font-medium text-slate-400">Pengirim</p>
-                    <p class="mt-0.5 font-semibold text-[#0B162C]">{{ $message->name }}</p>
+                    <p class="mt-0.5 font-semibold text-[#06466C]">{{ $message->name }}</p>
                 </div>
                 <div>
                     <p class="text-xs font-medium text-slate-400">Instansi / Perusahaan</p>

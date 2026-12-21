@@ -248,7 +248,7 @@
 
                             <div>
                                 <button type="submit"
-                                    class="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-xs transition cursor-pointer">
+                                    class="inline-flex items-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 px-6 py-3 text-sm font-semibold text-[#06466C] shadow-xs transition cursor-pointer">
                                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="m22 2-7 20-4-9-9-4Z"/>
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13"/>

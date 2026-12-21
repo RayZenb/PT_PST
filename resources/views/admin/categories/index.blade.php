@@ -67,7 +67,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @foreach ($categories as $category)
                             <tr class="hover:bg-slate-50/60 transition">
-                                <td class="px-5 py-4 font-semibold text-[#0B162C]">
+                                <td class="px-5 py-4 font-semibold text-[#06466C]">
                                     {{ $category->name }}
                                 </td>
                                 <td class="px-5 py-4 text-xs text-slate-500 font-mono">

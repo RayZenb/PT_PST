@@ -28,7 +28,7 @@ export function initSiteAnimations() {
             if (!bar) {
                 bar = document.createElement('div');
                 bar.id = 'scroll-progress';
-                bar.className = 'h-0.5 w-full bg-gradient-to-r from-blue-600 via-sky-500 to-blue-700';
+                bar.className = 'h-0.5 w-full bg-gradient-to-r from-blue-600 via-amber-400 to-blue-700';
                 header.prepend(bar);
             }
 
@@ -144,7 +144,7 @@ export function initSiteAnimations() {
         if (heroMockup) {
             heroTl.from(
                 heroMockup,
-                { y: 34, scale: 0.96, opacity: 0, duration: 0.8, clearProps: 'transform,opacity' },
+                { scale: 0.96, opacity: 0, duration: 0.8 },
                 '-=0.5'
             );
 
@@ -164,12 +164,17 @@ export function initSiteAnimations() {
                 );
             }
 
-            // Parallax halus saat scroll
-            gsap.to(heroMockup, {
-                y: -22,
-                ease: 'none',
-                scrollTrigger: { trigger: heroMockup, start: 'top 75%', end: 'bottom top', scrub: 1 },
-            });
+            // Parallax halus saat scroll (mulai dari 0 agar tidak meloncat dari offset animasi intro)
+            gsap.fromTo(
+                heroMockup,
+                { y: 0 },
+                {
+                    y: -22,
+                    ease: 'none',
+                    immediateRender: false,
+                    scrollTrigger: { trigger: heroMockup, start: 'top 75%', end: 'bottom top', scrub: 1 },
+                }
+            );
         }
     }
 

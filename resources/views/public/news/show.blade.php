@@ -38,12 +38,12 @@
                     @endif
                 </div>
 
-                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+                <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight leading-tight break-words">
                     {{ $article->title }}
                 </h1>
 
                 @if ($article->excerpt)
-                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed break-words">
                         {{ $article->excerpt }}
                     </p>
                 @endif
@@ -57,7 +57,7 @@
             @endif
 
             {{-- Article Body --}}
-            <div class="mt-8 space-y-5 text-base text-slate-700 leading-relaxed [&>p]:leading-relaxed [&>h2]:text-xl [&>h2]:font-bold [&>h2]:text-slate-900 [&>h2]:pt-3 [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:list-decimal [&>ol]:pl-5">
+            <div class="mt-8 space-y-5 text-base text-slate-700 leading-relaxed [overflow-wrap:anywhere] [&>p]:leading-relaxed [&>h2]:text-xl [&>h2]:font-bold [&>h2]:text-slate-900 [&>h2]:pt-3 [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:list-decimal [&>ol]:pl-5 [&_img]:max-w-full [&_img]:h-auto [&_a]:text-blue-600 [&_a]:underline">
                 {!! str_contains($article->content, '<') ? $article->content : nl2br(e($article->content)) !!}
             </div>
 
@@ -70,7 +70,7 @@
                 </a>
 
                 <a href="{{ route('contact.index') }}"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition">
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 px-5 py-2.5 text-sm font-semibold text-[#06466C] transition">
                     Konsultasikan Proyek Anda
                 </a>
             </div>

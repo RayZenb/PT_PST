@@ -76,6 +76,32 @@
                 'tag' => 'Portal & Tata Naskah Digital',
             ],
         ];
+        $clients = [
+            ['name' => 'DPRD Kabupaten Purwakarta', 'logo' => '/client/dprd-pwk.png'],
+            ['name' => 'KESBANGPOL Kabupaten Purwakarta', 'logo' => '/client/kesbangpol-pwk.png'],
+            ['name' => 'PT PINDAD', 'logo' => '/client/Logo_PT_Pindad_Persero.png'],
+            ['name' => 'BPDB Kabupaten Purwakarta', 'logo' => '/client/logo-bdpd-purwakarta.png'],
+            ['name' => 'DISPERKIM Jawa Barat', 'logo' => '/client/logodisperkim.png'],
+            ['name' => 'PT MITOKU Rubber Indonesia', 'logo' => '/client/Operator-Maintenance-PT-Mitoku-Rubber-Indonesia.jpg'],
+            ['name' => 'POLRES Kabupaten Purwakarta', 'logo' => '/client/polres-pwk.webp'],
+            ['name' => 'SETDA Kabupaten Purwakarta', 'logo' => '/client/setda-pwk.png'],
+            ['name' => 'Inspektorat Kabupaten Purwakarta', 'logo' => '/client/LOGO-KABUPATEN-PURWAKARTA.png'],
+            ['name' => 'BKAD Kabupaten Purwakarta', 'logo' => '/client/LOGO-KABUPATEN-PURWAKARTA.png'],
+            ['name' => 'DPMD Kabupaten Purwakarta', 'logo' => '/client/LOGO-KABUPATEN-PURWAKARTA.png'],
+            ['name' => 'BKPSDM Kabupaten Purwakarta', 'logo' => '/client/bkpsdm-pwk.jpeg'],
+            ['name' => 'DKUPP Kabupaten Purwakarta', 'logo' => '/client/LOGO-KABUPATEN-PURWAKARTA.png'],
+            ['name' => 'DISKANNAK Kabupaten Purwakarta', 'logo' => '/client/LOGO-KABUPATEN-PURWAKARTA.png'],
+            ['name' => 'DISPORA Kabupaten Purwakarta', 'logo' => '/client/LOGO-KABUPATEN-PURWAKARTA.png'],
+            ['name' => 'BAPELITBANGDA Kabupaten Purwakarta', 'logo' => '/client/LOGO-KABUPATEN-PURWAKARTA.png'],
+            ['name' => 'DISKOMINFO Pemalang', 'logo' => '/client/diskominfo-pwk.jpeg'],
+            ['name' => 'DINKES Kabupaten Purwakarta', 'logo' => '/client/dinkes-pwk.png'],
+            ['name' => 'DINSOS Kabupaten Purwakarta', 'logo' => '/client/dinsos-pwk.png'],
+            ['name' => 'DISDIK Kabupaten Purwakarta', 'logo' => '/client/disdik.png'],
+            ['name' => 'DISKOMINFO Kabupaten Purwakarta', 'logo' => '/client/diskominfo-pwk.jpeg'],
+            ['name' => 'DISTARKIM Kabupaten Purwakarta', 'logo' => '/client/distarkim-pwk.jpeg'],
+            ['name' => 'DPMPTSP Kabupaten Purwakarta', 'logo' => '/client/dpmptsp.jpeg'],
+            ['name' => 'DPUTR Kabupaten Purwakarta', 'logo' => '/client/dputr-pwk.png'],
+        ];
     @endphp
 
     {{-- Hero Section --}}
@@ -102,7 +128,7 @@
 
                     <div class="flex flex-wrap items-center gap-3 pt-1">
                         <a href="{{ route('contact.index') }}"
-                            class="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition">
+                            class="inline-flex items-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 px-5 py-3 text-sm font-semibold text-[#06466C] shadow-sm transition">
                             Konsultasi Gratis
                             <span aria-hidden="true">&rarr;</span>
                         </a>
@@ -116,10 +142,10 @@
                 {{-- Right Enterprise Dashboard Mockup --}}
                 <div class="lg:col-span-6">
                     <div class="relative rounded-2xl bg-slate-100/90 border border-slate-200/80 p-3 sm:p-4 shadow-xl shadow-slate-900/5">
-                        <div class="rounded-xl bg-[#0B1E3D] p-2.5 sm:p-3 shadow-inner">
+                        <div class="rounded-xl bg-[#043B5C] p-2.5 sm:p-3 shadow-inner">
                             <div class="rounded-lg bg-slate-50 overflow-hidden border border-slate-200/60">
                                 {{-- Mockup Topbar --}}
-                                <div class="bg-[#0F2A56] text-white px-4 py-2.5 flex items-center justify-between text-[11px]">
+                                <div class="bg-[#06466C] text-white px-4 py-2.5 flex items-center justify-between text-[11px]">
                                     <div class="flex items-center gap-2 font-semibold">
                                         <span class="inline-flex h-5 w-5 items-center justify-center rounded bg-blue-500 text-[10px] font-bold">P</span>
                                         <span>Enterprise Dashboard Overview</span>
@@ -164,18 +190,18 @@
                                                 <span class="text-[9px] text-blue-600 font-medium">Q1–Q4</span>
                                             </div>
                                             <svg viewBox="0 0 240 80" class="w-full h-16" fill="none">
-                                                <path d="M8 66 L48 52 L88 58 L128 32 L168 38 L208 16 L232 22" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                                <path d="M8 72 L48 64 L88 68 L128 50 L168 54 L208 40 L232 42" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/>
-                                                <circle cx="128" cy="32" r="3.5" fill="#2563EB"/>
-                                                <circle cx="208" cy="16" r="3.5" fill="#2563EB"/>
+                                                <path d="M8 66 L48 52 L88 58 L128 32 L168 38 L208 16 L232 22" stroke="#06466C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M8 72 L48 64 L88 68 L128 50 L168 54 L208 40 L232 42" stroke="#FFC300" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/>
+                                                <circle cx="128" cy="32" r="3.5" fill="#06466C"/>
+                                                <circle cx="208" cy="16" r="3.5" fill="#06466C"/>
                                             </svg>
                                         </div>
                                         <div class="col-span-5 rounded-lg bg-white border border-slate-200/80 p-3 flex flex-col items-center justify-center">
                                             <span class="text-[10px] font-semibold text-slate-700 self-start mb-1">Integrasi Data</span>
                                             <svg viewBox="0 0 80 80" class="w-14 h-14">
-                                                <circle cx="40" cy="40" r="28" fill="none" stroke="#E2E8F0" stroke-width="10"/>
-                                                <circle cx="40" cy="40" r="28" fill="none" stroke="#2563EB" stroke-width="10" stroke-dasharray="128 180" stroke-linecap="round" transform="rotate(-90 40 40)"/>
-                                                <text x="40" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">94%</text>
+                                                <circle cx="40" cy="40" r="28" fill="none" stroke="#DCECF3" stroke-width="10"/>
+                                                <circle cx="40" cy="40" r="28" fill="none" stroke="#06466C" stroke-width="10" stroke-dasharray="128 180" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+                                                <text x="40" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#06466C">94%</text>
                                             </svg>
                                         </div>
                                     </div>
@@ -226,6 +252,24 @@
                     </div>
                 @endforeach
             </div>
+        </div>
+    </section>
+
+    {{-- Trusted By Section --}}
+    <section class="bg-white border-t border-slate-100 py-12 lg:py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mx-auto text-center">
+                <p class="text-xs font-bold tracking-widest text-slate-500 uppercase">Dipercaya Oleh</p>
+            </div>
+            <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+                @foreach ($clients as $client)
+                    <li>
+                        <img src="{{ asset($client['logo']) }}" alt="{{ $client['name'] }}" loading="lazy"
+                            width="120" height="40"
+                            class="h-8 w-auto opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0">
+                    </li>
+                @endforeach
+            </ul>
         </div>
     </section>
 
@@ -433,7 +477,7 @@
     {{-- CTA Section --}}
     <section class="bg-slate-50/70 border-t border-slate-100 py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="rounded-3xl bg-gradient-to-r from-[#0B224B] to-[#163A7A] p-8 sm:p-12 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-lg">
+            <div class="rounded-3xl bg-gradient-to-r from-[#043B5C] to-[#075A8B] p-8 sm:p-12 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-lg">
                 <div class="max-w-2xl space-y-3">
                     <span class="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-blue-200">
                         Respons Maksimal 1×24 Jam
@@ -448,7 +492,7 @@
 
                 <div class="flex flex-wrap items-center gap-3 shrink-0">
                     <a href="{{ route('contact.index') }}"
-                        class="inline-flex items-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-500 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition">
+                        class="inline-flex items-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 px-6 py-3.5 text-sm font-semibold text-[#06466C] shadow-sm transition">
                         Konsultasi Gratis
                         <span aria-hidden="true">&rarr;</span>
                     </a>
