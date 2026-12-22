@@ -9,11 +9,11 @@
     @endphp
 
     {{-- Header --}}
-    <section class="bg-white border-b border-slate-100 py-12 lg:py-16">
+    <section class="bg-white border-b border-slate-100 py-6 lg:py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl">
                 <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Hubungi Kami</h1>
-                <p class="mt-3 text-base text-slate-600 leading-relaxed">
+                <p class="mt-2 text-base text-slate-600 leading-relaxed">
                     Diskusikan kebutuhan sistem informasi, ERP, jaringan, atau acara korporat Anda bersama tim kami. Respons maksimal dalam 1×24 jam.
                 </p>
             </div>
@@ -21,7 +21,7 @@
     </section>
 
     {{-- Contact Cards & Form --}}
-    <section class="bg-slate-50/50 py-12 lg:py-16">
+    <section class="bg-slate-50/50 pt-6 pb-12 lg:pt-8 lg:pb-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {{-- Left Column: Office Info & Map --}}
