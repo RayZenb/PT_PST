@@ -4,11 +4,11 @@
 
 @section('content')
     {{-- Page Header & Filter Tabs --}}
-    <section class="bg-white border-b border-slate-100 py-12 lg:py-16">
+    <section class="bg-white border-b border-slate-100 py-6 lg:py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div class="max-w-2xl">
                 <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Galeri Proyek</h1>
-                <p class="mt-3 text-base text-slate-600 leading-relaxed">
+                <p class="mt-1.5 text-base text-slate-600 leading-relaxed">
                     Dokumentasi foto implementasi lapangan dan video profil proyek bersama mitra instansi maupun perusahaan.
                 </p>
             </div>
@@ -42,7 +42,7 @@
     </section>
 
     {{-- Gallery Grid --}}
-    <section class="bg-slate-50/50 py-12 lg:py-16">
+    <section class="bg-slate-50/50 pt-6 pb-12 lg:pt-8 lg:pb-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             @if ($galleries->isEmpty())
                 <div class="rounded-2xl bg-white border border-slate-200/80 p-12 text-center max-w-lg mx-auto">

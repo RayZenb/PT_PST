@@ -4,25 +4,28 @@
 
 @section('content')
     {{-- Header & Filter Bar --}}
-    <section class="bg-white border-b border-slate-100 py-12 lg:py-16">
+    <section class="bg-white border-b border-slate-100 py-6 lg:py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl">
                 <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Berita &amp; Artikel</h1>
-                <p class="mt-3 text-base text-slate-600 leading-relaxed">
+                <p class="mt-1.5 text-base text-slate-600 leading-relaxed">
                     Wawasan implementasi ERP, transformasi pemerintahan digital, dan panduan praktis bagi pelaku usaha Indonesia.
                 </p>
             </div>
 
-            <div class="mt-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="mt-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 {{-- Category Filter Pills --}}
-                <div class="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200/80 bg-white p-1 self-start">
+                <div id="news-filter-bar" class="relative inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-200/80 bg-white p-1 self-start">
+                    <span data-filter-pill aria-hidden="true" class="pointer-events-none absolute top-0 left-0 rounded-lg opacity-0" style="z-index: 0; will-change: transform, width, height;"></span>
                     <a href="{{ route('news.index', $search !== '' ? ['q' => $search] : []) }}"
-                        class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition {{ $categorySlug === '' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+                        {{ $categorySlug === '' ? 'data-filter-active' : '' }}
+                        class="relative z-10 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors duration-200 {{ $categorySlug === '' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}">
                         Semua
                     </a>
                     @foreach ($categories as $category)
                         <a href="{{ route('news.index', array_filter(['kategori' => $category->slug, 'q' => $search !== '' ? $search : null])) }}"
-                            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition {{ $categorySlug === $category->slug ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+                            {{ $categorySlug === $category->slug ? 'data-filter-active' : '' }}
+                            class="relative z-10 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors duration-200 {{ $categorySlug === $category->slug ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900' }}">
                             {{ $category->name }}
                         </a>
                     @endforeach
@@ -49,7 +52,7 @@
     </section>
 
     {{-- Articles Grid --}}
-    <section class="bg-slate-50/50 py-12 lg:py-16">
+    <section class="bg-slate-50/50 pt-6 pb-12 lg:pt-8 lg:pb-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             @if ($search !== '' || $categorySlug !== '')
                 <div class="mb-6 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
@@ -97,4 +100,55 @@
             @endif
         </div>
     </section>
-@endsection
+@endsection @push('scripts')
+<script>
+(() => {
+    const bar = document.getElementById('news-filter-bar');
+    if (!bar) return;
+
+    const pill = bar.querySelector('[data-filter-pill]');
+    const links = Array.from(bar.querySelectorAll('a'));
+    if (!pill || !links.length) return;
+
+    const activeLink = bar.querySelector('[data-filter-active]') || links[0];
+    const activeBg = window.getComputedStyle(activeLink).backgroundColor;
+    pill.style.backgroundColor =
+        activeBg && activeBg !== 'rgba(0, 0, 0, 0)' && activeBg !== 'transparent'
+            ? activeBg
+            : '#06466c';
+
+    const setActiveVisual = (target) => {
+        links.forEach((link) => {
+            const isTarget = link === target;
+            link.classList.remove('bg-blue-600', 'shadow-xs', 'hover:text-slate-900');
+            link.style.backgroundColor = 'transparent';
+            link.style.color = isTarget ? '#ffffff' : '#475569';
+            link.style.fontWeight = isTarget ? '600' : '500';
+        });
+    };
+
+    const moveTo = (el, instant = false) => {
+        if (!el) return;
+        pill.style.transition = instant
+            ? 'none'
+            : 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), width 0.55s cubic-bezier(0.22, 1, 0.36, 1), height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
+        pill.style.width = `${el.offsetWidth}px`;
+        pill.style.height = `${el.offsetHeight}px`;
+        pill.style.transform = `translate3d(${el.offsetLeft}px, ${el.offsetTop}px, 0)`;
+        pill.style.opacity = '1';
+        setActiveVisual(el);
+    };
+
+    moveTo(activeLink, true);
+    requestAnimationFrame(() => moveTo(activeLink, true));
+
+    links.forEach((link) => {
+        link.addEventListener('mouseenter', () => moveTo(link, false));
+        link.addEventListener('focus', () => moveTo(link, false));
+    });
+
+    bar.addEventListener('mouseleave', () => moveTo(activeLink, false));
+    window.addEventListener('resize', () => moveTo(activeLink, true));
+})();
+</script>
+@endpush

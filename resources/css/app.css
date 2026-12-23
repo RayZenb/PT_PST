@@ -60,3 +60,277 @@ html.lenis, html.lenis body {
   transform: scaleX(0);
   will-change: transform;
 }
+
+/* =========================================================
+   PST INTERACTIVE HOVER (BERANDA, PROFIL, GALERI, KONTAK)
+   ========================================================= */
+
+/* 1. Semua Kartu Publik (tanpa container form & tanpa pembungkus grid) */
+body:not(:has(aside)) main section .rounded-2xl:not(:has(.grid)):not(:has(form)),
+body:not(:has(aside)) main section .grid > .rounded-xl:not(:has(.grid)):not(:has(form)),
+body:not(:has(aside)) main [data-gallery-card] {
+  position: relative;
+  overflow: hidden;
+  transition:
+    translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+/* Garis aksen navy -> kuning amber di bawah kartu */
+body:not(:has(aside)) main section .rounded-2xl:not(:has(.grid)):not(:has(form))::before,
+body:not(:has(aside)) main section .grid > .rounded-xl:not(:has(.grid)):not(:has(form))::before,
+body:not(:has(aside)) main [data-gallery-card]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #06466c 0%, #f5b816 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Efek saat kartu di-hover */
+body:not(:has(aside)) main section .rounded-2xl:not(:has(.grid)):not(:has(form)):hover,
+body:not(:has(aside)) main section .grid > .rounded-xl:not(:has(.grid)):not(:has(form)):hover,
+body:not(:has(aside)) main [data-gallery-card]:hover {
+  translate: 0 -8px;
+  border-color: #06466c !important;
+  box-shadow: 0 22px 38px -16px rgba(6, 70, 108, 0.28), 0 4px 12px -4px rgba(6, 70, 108, 0.14) !important;
+}
+
+body:not(:has(aside)) main section .rounded-2xl:not(:has(.grid)):not(:has(form)):hover::before,
+body:not(:has(aside)) main section .grid > .rounded-xl:not(:has(.grid)):not(:has(form)):hover::before,
+body:not(:has(aside)) main [data-gallery-card]:hover::before {
+  transform: scaleX(1);
+}
+
+/* Judul kartu ikut berubah ke biru navy saat di-hover */
+body:not(:has(aside)) main section .rounded-2xl:not(:has(.grid)):not(:has(form)):hover h2,
+body:not(:has(aside)) main section .rounded-2xl:not(:has(.grid)):not(:has(form)):hover h3,
+body:not(:has(aside)) main [data-gallery-card]:hover h2 {
+  color: #06466c !important;
+  transition: color 0.25s ease;
+}
+
+/* 2. Kotak Ikon (Layanan, Sektor, Nilai, Visi/Misi, Kontak) */
+body:not(:has(aside)) main section .rounded-2xl span.h-10.w-10,
+body:not(:has(aside)) main section .rounded-2xl span.h-12.w-12 {
+  transition:
+    background-color 0.28s ease,
+    color 0.28s ease,
+    scale 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+body:not(:has(aside)) main section .rounded-2xl:not(:has(.grid)):not(:has(form)):hover span.h-10.w-10,
+body:not(:has(aside)) main section .rounded-2xl:not(:has(.grid)):not(:has(form)):hover span.h-12.w-12,
+body:not(:has(aside)) main section .space-y-4 > .flex.items-start:hover span.h-10.w-10 {
+  background-color: #06466c !important;
+  color: #ffc300 !important;
+  scale: 1.12;
+  rotate: -6deg;
+  box-shadow: 0 8px 18px -6px rgba(6, 70, 108, 0.45);
+}
+
+/* 3. Foto & Avatar (Galeri + Struktur Organisasi) */
+body:not(:has(aside)) main [data-gallery-card] img {
+  transition: scale 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:not(:has(aside)) main [data-gallery-card]:hover img {
+  scale: 1.09;
+}
+
+body:not(:has(aside)) main [data-gallery-card]:hover .rounded-full.bg-white {
+  background-color: #ffc300 !important;
+  color: #06466c !important;
+  scale: 1.18;
+  transition: background-color 0.25s ease, color 0.25s ease, scale 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:not(:has(aside)) main section .rounded-full.overflow-hidden {
+  transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+body:not(:has(aside)) main section .rounded-2xl:hover .rounded-full.overflow-hidden,
+body:not(:has(aside)) main section .rounded-xl:hover .rounded-full.overflow-hidden {
+  scale: 1.1;
+  border-color: #f5b816 !important;
+}
+
+/* 4. Baris Info Kontak (Alamat, Telepon, Email) */
+body:not(:has(aside)) main section .space-y-4 > .flex.items-start {
+  padding: 10px;
+  margin: -10px;
+  border-radius: 14px;
+  border-left: 3px solid transparent;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    translate 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:not(:has(aside)) main section .space-y-4 > .flex.items-start:hover {
+  background-color: #eef6fb;
+  border-left-color: #06466c;
+  translate: 6px 0;
+}
+
+/* 5. Tombol CTA, Filter Galeri, Media Sosial & Submit */
+body:not(:has(aside)) main a.rounded-xl,
+body:not(:has(aside)) main button[type="submit"],
+body:not(:has(aside)) [data-gallery-filter] {
+  position: relative;
+  overflow: hidden;
+  transition:
+    translate 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.16s ease,
+    box-shadow 0.25s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease;
+}
+
+body:not(:has(aside)) main a.rounded-xl:hover,
+body:not(:has(aside)) main button[type="submit"]:hover,
+body:not(:has(aside)) [data-gallery-filter]:hover {
+  translate: 0 -3px;
+  box-shadow: 0 12px 24px -10px rgba(6, 70, 108, 0.35);
+}
+
+body:not(:has(aside)) main a.rounded-xl:active,
+body:not(:has(aside)) main button[type="submit"]:active,
+body:not(:has(aside)) [data-gallery-filter]:active {
+  translate: 0 0;
+  scale: 0.96;
+}
+
+/* Efek kilap halus melintas pada tombol kuning amber */
+body:not(:has(aside)) main .bg-amber-400::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+body:not(:has(aside)) main .bg-amber-400:hover::after {
+  transform: translateX(120%);
+}
+
+/* Panah bergeser ke kanan */
+body:not(:has(aside)) main a span[aria-hidden="true"] {
+  display: inline-block;
+  transition: translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:not(:has(aside)) main a:hover span[aria-hidden="true"] {
+  translate: 6px 0;
+}
+
+/* 6. Logo Klien ("Dipercaya Oleh") */
+body:not(:has(aside)) main section ul li img {
+  transition:
+    opacity 0.28s ease,
+    filter 0.28s ease,
+    scale 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:not(:has(aside)) main section ul li img:hover {
+  opacity: 1 !important;
+  filter: grayscale(0) !important;
+  scale: 1.15;
+  translate: 0 -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(:has(aside)) main * {
+    transition: none !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+  }
+}
+
+/* 7. Tombol "Konsultasi Gratis" di Navbar */
+body:not(:has(aside)) header a.bg-amber-400 {
+  position: relative;
+  overflow: hidden;
+  transition:
+    translate 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.16s ease,
+    background-color 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Kilap halus melintas saat di-hover */
+body:not(:has(aside)) header a.bg-amber-400::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+body:not(:has(aside)) header a.bg-amber-400:hover {
+  translate: 0 -2px;
+  background-color: #06466c !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 22px -10px rgba(6, 70, 108, 0.4);
+}
+
+body:not(:has(aside)) header a.bg-amber-400:hover::after {
+  transform: translateX(120%);
+}
+
+body:not(:has(aside)) header a.bg-amber-400:active {
+  translate: 0 0;
+  scale: 0.96;
+}
+
+/* 8. Variasi Warna Bar Hover Bergantian (Biru / Kuning-Oranye) */
+body:not(:has(aside)) main section .grid > .rounded-2xl:nth-child(odd):not(:has(.grid)):not(:has(form))::before,
+body:not(:has(aside)) main section .grid > .rounded-xl:nth-child(odd):not(:has(.grid)):not(:has(form))::before,
+body:not(:has(aside)) main [data-gallery-card]:nth-child(odd)::before {
+  background: linear-gradient(90deg, #06466c 0%, #0d74b0 100%);
+}
+
+body:not(:has(aside)) main section .grid > .rounded-2xl:nth-child(even):not(:has(.grid)):not(:has(form))::before,
+body:not(:has(aside)) main section .grid > .rounded-xl:nth-child(even):not(:has(.grid)):not(:has(form))::before,
+body:not(:has(aside)) main [data-gallery-card]:nth-child(even)::before {
+  background: linear-gradient(90deg, #e08e00 0%, #f5b816 100%);
+}
+
+/* Warna border ikut menyesuaikan bar masing-masing kartu */
+body:not(:has(aside)) main section .grid > .rounded-2xl:nth-child(odd):not(:has(.grid)):not(:has(form)):hover,
+body:not(:has(aside)) main section .grid > .rounded-xl:nth-child(odd):not(:has(.grid)):not(:has(form)):hover,
+body:not(:has(aside)) main [data-gallery-card]:nth-child(odd):hover {
+  border-color: #0d74b0 !important;
+}
+
+body:not(:has(aside)) main section .grid > .rounded-2xl:nth-child(even):not(:has(.grid)):not(:has(form)):hover,
+body:not(:has(aside)) main section .grid > .rounded-xl:nth-child(even):not(:has(.grid)):not(:has(form)):hover,
+body:not(:has(aside)) main [data-gallery-card]:nth-child(even):hover {
+  border-color: #e8a317 !important;
+}
+
+/* 9. Samakan Hover Tombol Kuning di Halaman Publik ke Biru Navy */
+body:not(:has(aside)) main .bg-amber-400:hover {
+  background-color: #06466c !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 22px -10px rgba(6, 70, 108, 0.4) !important;
+}

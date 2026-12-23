@@ -352,10 +352,10 @@
                 </p>
             </div>
 
-            <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div id="sector-grid" class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
                 @foreach ($sectors as $sector)
-                    <div class="rounded-2xl bg-white border border-slate-200/80 p-5 text-center shadow-xs hover:border-blue-200 transition flex flex-col items-center justify-center gap-3">
-                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <div class="sector-card sector-card-{{ $loop->iteration }} relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 p-5 text-center shadow-xs transition flex flex-col items-center justify-center gap-3">
+                        <span class="sector-icon inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-all duration-300">
                             @switch($sector['icon'])
                                 @case('building')
                                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -507,4 +507,54 @@
             </div>
         </div>
     </section>
+    <style>
+        /* Warna bar hover & ikon tiap sektor */
+        #sector-grid .sector-card-1 { --sector-bar: linear-gradient(90deg, #06466c, #0d74b0); --sector-bg: #06466c; --sector-border: #7cb4d4; } /* Pemerintahan: Biru Navy */
+        #sector-grid .sector-card-2 { --sector-bar: linear-gradient(90deg, #0f766e, #14b8a6); --sector-bg: #0f766e; --sector-border: #5eead4; } /* Manufaktur: Teal */
+        #sector-grid .sector-card-3 { --sector-bar: linear-gradient(90deg, #7c3aed, #a78bfa); --sector-bg: #7c3aed; --sector-border: #c4b5fd; } /* Retail & Distribusi: Ungu */
+        #sector-grid .sector-card-4 { --sector-bar: linear-gradient(90deg, #059669, #10b981); --sector-bg: #059669; --sector-border: #6ee7b7; } /* Pendidikan: Hijau */
+        #sector-grid .sector-card-5 { --sector-bar: linear-gradient(90deg, #dc2626, #f87171); --sector-bg: #dc2626; --sector-border: #fca5a5; } /* Kesehatan: Merah */
+        #sector-grid .sector-card-6 { --sector-bar: linear-gradient(90deg, #d97706, #f59e0b); --sector-bg: #d97706; --sector-border: #fcd34d; } /* Konstruksi & Properti: Oranye */
+
+        /* Matikan ::before lama jika ada */
+        #sector-grid .sector-card::before {
+            content: none !important;
+            display: none !important;
+        }
+
+        #sector-grid .sector-card::after {
+            content: '' !important;
+            position: absolute !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            height: 4px !important;
+            width: 100% !important;
+            background: var(--sector-bar) !important;
+            transform: scaleX(0) !important;
+            transform-origin: left !important;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            opacity: 1 !important;
+            pointer-events: none !important;
+        }
+
+        #sector-grid .sector-card:hover {
+            border-color: var(--sector-border) !important;
+            translate: 0 -6px !important;
+        }
+
+        #sector-grid .sector-card:hover::after {
+            transform: scaleX(1) !important;
+        }
+
+        #sector-grid .sector-card:hover .sector-icon,
+        #sector-grid .sector-card:hover .sector-icon svg {
+            color: #ffffff !important;
+        }
+
+        #sector-grid .sector-card:hover .sector-icon {
+            background-color: var(--sector-bg) !important;
+            transform: scale(1.08) !important;
+        }
+    </style>
 @endsection

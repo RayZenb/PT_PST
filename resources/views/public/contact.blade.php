@@ -26,7 +26,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {{-- Left Column: Office Info & Map --}}
                 <div class="lg:col-span-5 space-y-6">
-                    <div class="rounded-2xl bg-white border border-slate-200/80 p-6 shadow-xs space-y-5">
+                    <div id="contact-info-card" class="rounded-2xl bg-white border border-slate-200/80 p-6 shadow-xs space-y-5">
                         <h2 class="text-lg font-bold text-slate-900">Kantor Pusat Purwakarta</h2>
 
                         <div class="space-y-4">
@@ -87,10 +87,11 @@
                         @if (count($socialLinks) > 0)
                             <div class="pt-4 border-t border-slate-100">
                                 <div class="text-xs font-bold text-slate-900 mb-3">Media Sosial Resmi</div>
-                                <div class="flex flex-wrap items-center gap-2">
+                                <div id="social-links" class="flex flex-wrap items-center gap-2">
                                     @foreach ($socialLinks as $platform => $social)
                                         <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
-                                            class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50 hover:border-blue-200 hover:text-blue-700 px-3 py-2 text-xs font-semibold text-slate-700 transition">
+                                            data-social="{{ strtolower($platform) }}"
+                                            class="social-btn inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs font-semibold text-slate-700 transition-all duration-300">
                                             <x-social-icon :platform="$platform" />
                                             <span>{{ $social['label'] }}</span>
                                         </a>
@@ -262,4 +263,49 @@
             </div>
         </div>
     </section>
+    <style>
+        #social-links .social-btn:hover {
+            color: #ffffff !important;
+            translate: 0 -3px;
+            box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.2);
+        }
+        #social-links .social-btn:hover svg {
+            color: #ffffff !important;
+        }
+
+        /* Warna asli tiap aplikasi */
+        #social-links .social-btn[data-social="whatsapp"]:hover {
+            background: #16a34a !important;
+            border-color: #16a34a !important;
+        }
+        #social-links .social-btn[data-social="instagram"]:hover {
+            background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af) !important;
+            border-color: #dd2a7b !important;
+        }
+        #social-links .social-btn[data-social="linkedin"]:hover {
+            background: #0A66C2 !important;
+            border-color: #0A66C2 !important;
+        }
+        #social-links .social-btn[data-social="youtube"]:hover {
+            background: #dc2626 !important;
+            border-color: #dc2626 !important;
+        }
+        #social-links .social-btn[data-social="facebook"]:hover {
+            background: #1877F2 !important;
+            border-color: #1877F2 !important;
+        }
+        #social-links .social-btn[data-social="tiktok"]:hover,
+        #social-links .social-btn[data-social="twitter"]:hover,
+        #social-links .social-btn[data-social="x"]:hover {
+            background: #0f172a !important;
+            border-color: #0f172a !important;
+        }
+        /* Ikon kontak tetap lurus (tidak miring) saat hover */
+        #contact-info-card span.shrink-0,
+        #contact-info-card:hover span.shrink-0,
+        #contact-info-card .space-y-4 > div:hover span.shrink-0 {
+            rotate: 0deg !important;
+            transform: none !important;
+        }
+    </style>
 @endsection
