@@ -245,10 +245,10 @@
                 </p>
             </div>
 
-            <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div id="values-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 @foreach ($values as $value)
-                    <div class="rounded-2xl bg-white border border-slate-200/80 p-6 shadow-xs">
-                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <div class="value-card value-card-{{ $loop->iteration }} relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 p-6 shadow-xs transition">
+                        <span class="value-icon inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition-all duration-300">
                             @switch($value['icon'])
                                 @case('bulb')
                                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -372,4 +372,52 @@
             </div>
         </div>
     </section>
+    <style>
+        /* Warna bar hover & ikon tiap Nilai Utama */
+        #values-grid .value-card-1 { --val-bar: linear-gradient(90deg, #d97706, #f59e0b); --val-bg: #d97706; --val-border: #fcd34d; } /* Inovasi: Oranye/Amber */
+        #values-grid .value-card-2 { --val-bar: linear-gradient(90deg, #06466c, #0d74b0); --val-bg: #06466c; --val-border: #7cb4d4; } /* Integritas: Biru Navy */
+        #values-grid .value-card-3 { --val-bar: linear-gradient(90deg, #e11d48, #fb7185); --val-bg: #e11d48; --val-border: #fda4af; } /* Kolaborasi: Merah/Rose */
+        #values-grid .value-card-4 { --val-bar: linear-gradient(90deg, #059669, #10b981); --val-bg: #059669; --val-border: #6ee7b7; } /* Kualitas: Hijau Emerald */
+
+        #values-grid .value-card::before {
+            content: none !important;
+            display: none !important;
+        }
+
+        #values-grid .value-card::after {
+            content: '' !important;
+            position: absolute !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            height: 4px !important;
+            width: 100% !important;
+            background: var(--val-bar) !important;
+            transform: scaleX(0) !important;
+            transform-origin: left !important;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            opacity: 1 !important;
+            pointer-events: none !important;
+        }
+
+        #values-grid .value-card:hover {
+            border-color: var(--val-border) !important;
+            translate: 0 -6px !important;
+        }
+
+        #values-grid .value-card:hover::after {
+            transform: scaleX(1) !important;
+        }
+
+        #values-grid .value-card:hover .value-icon,
+        #values-grid .value-card:hover .value-icon svg {
+            color: #ffffff !important;
+        }
+
+        #values-grid .value-card:hover .value-icon {
+            background-color: var(--val-bg) !important;
+            rotate: 0deg !important;
+            transform: scale(1.08) !important;
+        }
+    </style>
 @endsection

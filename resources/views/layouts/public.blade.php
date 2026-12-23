@@ -127,13 +127,22 @@
 
                 {{-- Quick Links --}}
                 <div class="md:col-span-3 space-y-4">
-                    <h3 class="text-sm font-semibold text-white tracking-wide">Navigasi Cepat</h3>
-                    <ul class="space-y-2.5 text-sm text-slate-300">
-                        <li><a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a></li>
-                        <li><a href="{{ route('profile') }}" class="hover:text-white transition">Profil Perusahaan</a></li>
-                        <li><a href="{{ route('news.index') }}" class="hover:text-white transition">Berita &amp; Artikel</a></li>
-                        <li><a href="{{ route('gallery') }}" class="hover:text-white transition">Galeri Proyek</a></li>
-                        <li><a href="{{ route('contact.index') }}" class="hover:text-white transition">Hubungi Kami</a></li>
+                    <h3 class="footer-col-title text-sm font-semibold text-white tracking-wide">Navigasi Cepat</h3>
+                    <ul id="footer-quick-links" class="space-y-2.5 text-sm">
+                        @foreach ([
+                            ['label' => 'Beranda', 'route' => 'home'],
+                            ['label' => 'Profil Perusahaan', 'route' => 'profile'],
+                            ['label' => 'Berita & Artikel', 'route' => 'news.index'],
+                            ['label' => 'Galeri Proyek', 'route' => 'gallery'],
+                            ['label' => 'Hubungi Kami', 'route' => 'contact.index'],
+                        ] as $link)
+                            <li>
+                                <a href="{{ route($link['route']) }}">
+                                    
+                                    <span>{{ $link['label'] }}</span>
+                                </a>
+                            </li>
+                        @endforeach
                     </ul>
                 </div>
 
@@ -183,5 +192,38 @@
     </footer>
 
     @stack('scripts')
+
+    <style>
+        /* Garis bawah pendek kuning pada judul kolom footer */
+        footer .footer-col-title {
+            position: relative;
+            padding-bottom: 0.55rem;
+        }
+
+        /* Animasi link navigasi footer: panah kuning + geser ke kanan saat hover */
+        #footer-quick-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.82);
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+        #footer-quick-links a .footer-chevron {
+            width: 13px;
+            height: 13px;
+            color: #fbbf24;
+            opacity: 0.7;
+            flex-shrink: 0;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        #footer-quick-links a:hover {
+            color: #fbbf24 !important;
+            transform: translateX(6px);
+        }
+        #footer-quick-links a:hover .footer-chevron {
+            opacity: 1;
+            transform: translateX(2px);
+        }
+    </style>
 </body>
 </html>
